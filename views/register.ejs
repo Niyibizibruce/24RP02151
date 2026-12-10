@@ -1,0 +1,13 @@
+<%- include('_head', {title: 'Create account'}) %>
+<section class="narrow">
+    <h1>Create your account</h1><% if (error) { %><p class="error"><%= error %></p><% } %>
+<form method="post" class="stack">
+<label>Registration number<input name="reg" value="<%= f.reg || '' %>" placeholder="2XRPXXXXX" pattern="\d{2}[Rr][Pp]\d{5}" title="Two digits, RP, five digits, e.g. 24RP02151" autocapitalize="characters" required></label>
+<p class="muted">Intake year + RP + five-digit number. Only you, your supervisor and the Program see your name and details.</p>
+<div class="two"><label>First name<input name="first" value="<%= f.first || '' %>" required></label><label>Last name<input name="last" value="<%= f.last || '' %>" required></label></div>
+<div class="two"><label>Gender<select name="gender"><option>Female</option><option>Male</option></select></label>
+<label>Programme<select name="option" required><%- include('_options', {options, sel: f.option}) %></select></label></div>
+<label>Email<input type="email" name="email" value="<%= f.email || '' %>" required></label>
+<label>Phone number<input name="phone" value="<%= f.phone || '' %>" required></label>
+<label>Password<input type="password" name="password" minlength="6" required></label>
+<button class="btn">Create account</button></form></section><%- include('_foot') %>

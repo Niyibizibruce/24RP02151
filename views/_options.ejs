@@ -1,0 +1,2 @@
+<% let last = ''; options.forEach(o => { if (o.DepartmentName !== last) { if (last) { %></optgroup><% } last = o.DepartmentName; %><optgroup label="<%= last %>"><% } %>
+<option value="<%= o.OptionCode %>" <%= sel === o.OptionCode ? 'selected' : '' %>><%= o.OptionName %></option><% }) %><% if (last) { %></optgroup><% } %>

@@ -1,0 +1,12 @@
+<%- include('_head', {title: title}) %>
+<section class="narrow wide"><h1><%= title %></h1>
+<% if (matches.length) { %><div class="error"><strong>Similar projects already exist:</strong><ul><% matches.forEach(m => { %><li><a target="_blank" href="/projects/<%= m.ProjectCode %>"><%= m.ProjectName %></a> (<%= m.ProjectStatus %>)</li><% }) %></ul>
+<p>Check them. If yours is clearly different, tick the box below and submit again.</p></div><% } %>
+<form method="post" action="<%= action %>" class="stack">
+<label>Project name<input name="name" value="<%= p.ProjectName || '' %>" required></label>
+<label>Programme<select name="option"><%- include('_options', {options, sel: p.OptionCode}) %></select></label>
+<label>Problems it addresses<textarea name="problems" rows="4" required><%= p.ProjectProblems || '' %></textarea></label>
+<label>Proposed solution<textarea name="solutions" rows="4" required><%= p.ProjectSolutions || '' %></textarea></label>
+<label>Abstract<textarea name="abstract" rows="5" required><%= p.ProjectAbstract || '' %></textarea></label>
+<% if (matches.length) { %><label class="check"><input type="checkbox" name="confirm" value="1"> My project is different from the ones above</label><% } %>
+<button class="btn">Save proposal</button></form></section><%- include('_foot') %>

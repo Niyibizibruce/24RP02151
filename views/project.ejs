@@ -1,0 +1,18 @@
+<%- include('_head', {title: p.ProjectName}) %>
+<article class="detail"><p><span class="tag <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span> <span class="muted"><%= p.DepartmentName %> · <%= p.OptionName %> · Intake <%= intake %><% if (showStudent) { %> · <%= p.StudentName %><% } %></span></p>
+<h1><%= p.ProjectName %></h1>
+<% if (owner && p.ProjectStatus === 'Pending') { %><div class="actions"><a class="btn small ghost" href="/projects/<%= p.ProjectCode %>/edit">Edit</a>
+<form method="post" action="/projects/<%= p.ProjectCode %>/delete" class="inline" onsubmit="return confirm('Delete this proposal?')"><button class="btn small ghost">Delete</button></form></div><% } %>
+<h2>Problems</h2><p><%= p.ProjectProblems %></p><h2>Solution</h2><p><%= p.ProjectSolutions %></p><h2>Abstract</h2><p><%= p.ProjectAbstract %></p>
+<p class="muted">Supervisor: <%= p.SupervisorName || 'not assigned yet' %></p>
+<% if (p.ProjectDissertation) { %><a class="btn small" href="/projects/<%= p.ProjectCode %>/download/dissertation">Download dissertation</a> <% } %>
+<% if (p.ProjectSourceCodes) { %><a class="btn small" href="/projects/<%= p.ProjectCode %>/download/source">Download source code</a><% } %>
+<% if (owner && ['Approved','Completed'].includes(p.ProjectStatus)) { %><h2>Upload final files</h2>
+<form method="post" action="/projects/<%= p.ProjectCode %>/files" enctype="multipart/form-data" class="stack">
+<label>Dissertation book<input type="file" name="dissertation" accept=".pdf,.doc,.docx"></label>
+<label>Source code (zip)<input type="file" name="source" accept=".zip,.rar,.7z"></label><button class="btn">Upload</button></form><% } %>
+<% if (messages) { %><h2 id="chat">Conversation with supervisor</h2>
+<% messages.forEach(m => { %><div class="msg <%= m.SenderRole %>"><strong><%= m.SenderName %></strong><p><%= m.Body %></p><small class="muted"><%= m.CreatedAt %></small></div><% }) %>
+<% if (!messages.length) { %><p class="muted">No messages yet. Start the conversation.</p><% } %>
+<form method="post" action="/projects/<%= p.ProjectCode %>/messages" class="stack"><textarea name="body" rows="3" required aria-label="Message"></textarea><button class="btn">Send message</button></form><% } %>
+</article><%- include('_foot') %>

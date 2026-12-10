@@ -1,0 +1,10 @@
+<%- include('_head', {title: 'Log in'}) %>
+<section class="narrow">
+    <h1>Log in</h1><% if (error) { %><p class="error"><%= error %></p><% } %>
+<form method="post" class="stack">
+    <label>Registration number (e.g. 2XRPXXXX) or staff email<input name="id" required autofocus>
+    </label>
+<label>Password<input type="password" name="password" required></label>
+<button class="btn">Log in</button></form>
+<p class="muted">New student? <a href="/register">Create your account</a>.</p>
+</section><%- include('_foot') %>

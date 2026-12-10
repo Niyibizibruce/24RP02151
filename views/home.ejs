@@ -1,0 +1,8 @@
+<%- include('_head') %>
+<section class="hero"><h1>Find out what has already been built before you build it.</h1>
+<p>Every final year project at RP Musanze, searchable in one place. Check for existing work, submit your proposal, and work with your supervisor until completion.</p>
+<form action="/projects" class="searchbar"><input name="q" placeholder="Search by topic, problem or solution" aria-label="Search projects"><button class="btn">Search</button></form>
+<p class="muted"><%= stats.total %> proposals submitted · <%= stats.done || 0 %> completed</p></section>
+<% if (recent.length) { %><h2>Recently completed</h2><div class="grid"><% recent.forEach(p => { %>
+<article class="card"><h3><%= p.ProjectName %></h3><p class="muted"><%= p.OptionName %></p><p><%= p.ProjectAbstract.slice(0, 160) %>…</p></article><% }) %></div><% } %>
+<%- include('_foot') %>

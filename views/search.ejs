@@ -1,0 +1,8 @@
+<%- include('_head', {title: 'Search projects'}) %>
+<h1>Search existing projects</h1>
+<form class="searchbar"><input name="q" value="<%= q %>" placeholder="Topic, problem or solution" aria-label="Search" autofocus><button class="btn">Search</button></form>
+<p class="muted"><%= results.length %> approved or completed project<%= results.length === 1 ? '' : 's' %> found<%= q ? ' for “' + q + '”' : '' %>.</p>
+<% results.forEach(p => { %><article class="card"><h3><a href="/projects/<%= p.ProjectCode %>"><%= p.ProjectName %></a> <span class="tag <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span></h3>
+<p class="muted"><%= p.DepartmentName %> · <%= p.OptionName %></p><p><%= p.ProjectAbstract.slice(0, 220) %>…</p></article><% }) %>
+<% if (!results.length && q) { %><p>Nothing similar found. <% if (user.role === 'student') { %><a href="/projects/new">Submit your proposal</a>.<% } %></p><% } %>
+<%- include('_foot') %>

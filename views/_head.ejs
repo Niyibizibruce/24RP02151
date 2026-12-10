@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>RP Musanze FYP Portal</title><link rel="stylesheet" href="/style.css"></head><body>
+<header class="top"><a class="brand" href="/">RP Musanze <span>Final Year Projects</span></a>
+<nav><% if (user) { %><a href="/dashboard">My dashboard</a><a href="/projects">Search projects</a>
+<% if (user.role === 'student') { %><a href="/projects/new">New proposal</a><% } %>
+<form method="post" action="/logout"><button class="link"><%= user.name %> · Log out</button></form>
+<% } else { %><a href="/login">Log in</a><a class="btn small" href="/register">Create account</a><% } %></nav></header>
+<main><% if (msg) { %><p class="flash"><%= msg %></p><% } %>

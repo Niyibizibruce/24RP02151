@@ -1,0 +1,12 @@
+<%- include('_head', {title: 'Dashboard'}) %>
+<h1><%= user.role === 'student' ? 'Your projects' : user.role === 'supervisor' ? 'Projects you supervise' : 'All proposals' %></h1>
+<% if (user.role === 'student') { %><p><a class="btn" href="/projects/new">Submit a new proposal</a></p><% } %>
+<% if (!projects.length) { %><p class="muted"><%= user.role === 'student' ? 'You have not submitted a proposal yet. Search existing projects first, then submit yours.' : 'Nothing here yet.' %></p><% } %>
+<% projects.forEach(p => { %><article class="card row"><div><h3><a href="/projects/<%= p.ProjectCode %>"><%= p.ProjectName %></a></h3>
+<p class="muted"><%= p.StudentName %> (<%= p.StudentRegNumber %>) · Supervisor: <%= p.SupervisorName || 'not assigned' %></p></div>
+<div class="actions"><span class="tag <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span>
+<% if (user.role === 'coordinator' && p.ProjectStatus === 'Pending') { %>
+<form method="post" action="/projects/<%= p.ProjectCode %>/decide" class="inline">
+<select name="supervisor" aria-label="Supervisor"><option value="">Supervisor…</option><% supervisors.forEach(s => { %><option value="<%= s.SupervisorEmail %>"><%= s.SupervisorFirstName %> <%= s.SupervisorLastName %></option><% }) %></select>
+<button class="btn small" name="decision" value="Approved">Approve</button><button class="btn small ghost" name="decision" value="Rejected">Reject</button></form><% } %></div></article><% }) %>
+<%- include('_foot') %>
